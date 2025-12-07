@@ -1,0 +1,48 @@
+<doctype html>
+<html>
+<head>
+<title> FCG 2021 - TP5</title>
+
+<!-- estilo-->
+<link href="style.css" rel="stylesheet">
+<link rel="shortcut icon" href="#">
+<script type="text/javascript" id="includedscript" src="boxdrawer.js"></script>
+<script type="text/javascript" id="includedscript" src="project5.js"></script>
+<script type="text/javascript" id="includedscript" src="ejercicio.js"></script>
+<script type="text/javascript" src="objmesh.js"></script>
+<script type="text/javascript" id="includedscript" src="particledrawer.js"></script> 
+
+</head>
+<body onresize="WindowResize()">
+    <!-- canvas (WebGL)-->
+    <div id="canvas-div"><canvas id="canvas"></canvas></div><div id="controls-div">
+    <!-- menu y controles-->
+    <div id="controls">
+        <div class="control-group">
+            <div class="control">Modelo:<br/><input id="obj" type="file" onchange="LoadObj(this)" accept=".obj"/></div>
+            <div class="control">Textura:<br/><input id="texture" type="file" onchange="LoadTexture(this)" accept="image/*"/></div>
+        </div>
+        <div class="control-group">
+            <img id="texture-img" />
+        </div>
+        <div class="control">
+            <span>Velocidad del viento:</span>
+            <span id="windspeed-value">1.5</span>
+            <input id="windspeed-range"
+                type="range"
+                min="5" max="30" value="15"
+                oninput="SetWindSpeed(this)"/>
+        </div>
+
+        <div class="control">
+            <span>Cantidad de partículas:</span>
+            <span id="particles-value">100</span>
+            <input id="particles-range"
+                type="range"
+                min="10" max="1000" value="100"
+                oninput="SetParticleCount(this)"/>
+        </div>
+    </div>
+    </div>
+</body>
+</html>
